@@ -144,7 +144,7 @@ export default function AdminAccountRow({ account }) {
         </p>
       )}
 
-      <form onSubmit={handleBalanceSave} className="mt-3 flex items-center gap-2">
+      <form onSubmit={handleBalanceSave} className="mt-3 flex flex-wrap items-center gap-2">
         <span className="text-text-secondary text-sm">$</span>
         <input
           type="number"

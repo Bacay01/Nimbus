@@ -51,12 +51,15 @@ export default async function AdminOverviewPage() {
       <div className="mt-8 bg-surface border border-border rounded-lg">
         <h2 className="px-5 py-4 text-lg font-semibold text-navy border-b border-border">Recent signups</h2>
         {recentUsers.map((u) => (
-          <div key={u.id} className="px-5 py-4 flex items-center justify-between border-b border-border last:border-b-0">
-            <div>
-              <p className="text-sm text-text">{u.name}</p>
-              <p className="text-xs text-text-secondary mt-0.5">{u.email}</p>
+          <div
+            key={u.id}
+            className="px-5 py-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-b border-border last:border-b-0"
+          >
+            <div className="min-w-0">
+              <p className="text-sm text-text truncate">{u.name}</p>
+              <p className="text-xs text-text-secondary mt-0.5 truncate">{u.email}</p>
             </div>
-            <p className="text-xs text-text-secondary">{formatDate(u.createdAt)}</p>
+            <p className="text-xs text-text-secondary sm:shrink-0">{formatDate(u.createdAt)}</p>
           </div>
         ))}
       </div>

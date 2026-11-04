@@ -106,7 +106,7 @@ export default function AdminUserEditForm({ user }) {
         />
         <p className="mt-1 text-xs text-text-secondary">4 digits. Only fill this in to reset the customer&apos;s login PIN.</p>
 
-        <div className="mt-6 flex items-center justify-between">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <button
             type="submit"
             disabled={saving}

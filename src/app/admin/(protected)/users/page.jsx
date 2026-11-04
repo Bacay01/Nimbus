@@ -15,7 +15,35 @@ export default async function AdminUsersPage() {
     <div>
       <h1 className="text-2xl font-bold text-navy">Users ({users.length})</h1>
 
-      <div className="mt-6 bg-surface border border-border rounded-lg overflow-hidden">
+      {/* Mobile: stacked cards */}
+      <div className="mt-6 space-y-3 md:hidden">
+        {users.map((u) => (
+          <div key={u.id} className="bg-surface border border-border rounded-lg p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-text truncate">{u.name}</p>
+                <p className="text-xs text-text-secondary mt-0.5 truncate">{u.email}</p>
+              </div>
+              <Link
+                href={`/admin/users/${u.id}`}
+                className="shrink-0 text-sm text-primary font-medium hover:underline"
+              >
+                Manage
+              </Link>
+            </div>
+            <div className="mt-3 flex items-center justify-between text-xs text-text-secondary">
+              <span>
+                {u.accounts.length} account{u.accounts.length !== 1 ? "s" : ""}, {u.creditCards.length} card
+                {u.creditCards.length !== 1 ? "s" : ""}
+              </span>
+              <span>{formatDate(u.createdAt)}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop/tablet: table */}
+      <div className="mt-6 hidden md:block bg-surface border border-border rounded-lg overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-page text-text-secondary text-xs uppercase tracking-wide">
             <tr>
