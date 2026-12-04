@@ -1,0 +1,5 @@
+[build]
+  command = "prisma generate && next build"
+
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "DATABASE_URL,AUTH_SECRET,ADMIN_JWT_SECRET"
